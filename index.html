@@ -18,6 +18,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>แผนที่กำลังคนภาครัฐไทย</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 3c-1 0-2 2-2 5s0 5-2 7-3 4-3 6c0 3 3 5 7 5s7-2 7-5c0-2-1-4-3-6s-2-4-2-7-1-5-2-5z' fill='%232563eb'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +68,7 @@
     </div>
     <div class="kpi-card">
       <span class="kpi-value">1:22</span>
-      <span class="kpi-label">อัตราส่วนข้าราชการต่อประชากร</span>
+      <span class="kpi-label">อัตราส่วนบุคลากรภาครัฐต่อประชากร</span>
       <span class="kpi-sub">ประชากร 65.95 ล้านคน</span>
     </div>
   </section>
@@ -89,7 +90,7 @@
       <div class="map-legend" id="legend"></div>
     </div>
     <div class="map-note">
-      เลื่อนเมาส์เหนือจังหวัดเพื่อดูรายละเอียด วงกลมแสดงพื้นที่เมืองสำคัญที่มีบุคลากรภาครัฐหนาแน่น
+      แตะหรือเลื่อนเมาส์เหนือจังหวัดเพื่อดูรายละเอียด วงกลมแสดงพื้นที่เมืองสำคัญที่มีบุคลากรภาครัฐหนาแน่น ตัวเลขรายจังหวัดเป็นค่าประมาณการ แผนที่มี 76 จังหวัด ยังไม่แยกบึงกาฬออกจากหนองคาย
     </div>
   </section>
 
@@ -110,7 +111,7 @@
   <!-- Most Concentrated Provinces -->
   <section class="metros-section">
     <h2>จังหวัดที่มีสัดส่วนบุคลากรภาครัฐสูงสุด</h2>
-    <p class="section-desc">จังหวัดจัดอันดับตามสัดส่วนบุคลากรภาครัฐต่อกำลังแรงงานทั้งหมด จากข้อมูลสำนักงาน ก.พ. และสำนักงานสถิติแห่งชาติ</p>
+    <p class="section-desc">จังหวัดจัดอันดับตามสัดส่วนบุคลากรภาครัฐต่อกำลังแรงงานทั้งหมด ตัวเลขรายจังหวัดเป็นค่าประมาณการ ไม่ใช่สถิติทางการ</p>
     <div class="metros-table-wrap">
       <table class="metros-table" id="metros-table">
         <thead>
@@ -145,7 +146,7 @@
       </div>
       <div class="method-card">
         <h4>การประมาณการ</h4>
-        <p>จำนวนบุคลากรระดับจังหวัดประมาณการจากข้อมูลระดับภูมิภาคของ ก.พ. กระจายตามสัดส่วนประชากรและกำลังแรงงาน โดยปรับน้ำหนักตามความเป็นศูนย์กลางราชการของแต่ละจังหวัด</p>
+        <p>จำนวนบุคลากรระดับจังหวัดประมาณการจากข้อมูลระดับภูมิภาคของ ก.พ. กระจายตามสัดส่วนประชากรและกำลังแรงงาน โดยปรับน้ำหนักตามความเป็นศูนย์กลางราชการของแต่ละจังหวัด ผลรวมรายจังหวัดจึงไม่เท่ากับยอดรวมทั้งประเทศ</p>
       </div>
     </div>
   </section>
@@ -159,66 +160,5 @@
 <div class="tooltip" id="tooltip"></div>
 
 <script src="./app.js"></script>
-<script data-pplx-inline-edit>
-(function(){
-  if(window===window.top)return;
-  function inlineAll(orig,clone){
-    if(orig.nodeType!==1)return;
-    try{
-      var cs=getComputedStyle(orig);
-      var t='';
-      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
-      clone.style.cssText=t;
-    }catch(e){}
-    var oc=orig.children,cc=clone.children;
-    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
-  }
-  function stripExternal(clone){
-    var imgs=clone.querySelectorAll('img');
-    for(var i=0;i<imgs.length;i++){
-      var s=imgs[i].getAttribute('src');
-      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
-    }
-    var all=clone.querySelectorAll('*');
-    for(var i=0;i<all.length;i++){
-      var st=all[i].style.cssText;
-      if(st&&st.indexOf('url(')>=0){
-        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
-      }
-    }
-  }
-  window.addEventListener('message',function(e){
-    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
-    var scrollX=window.scrollX||window.pageXOffset||0;
-    var scrollY=window.scrollY||window.pageYOffset||0;
-    var w=window.innerWidth,h=window.innerHeight;
-    try{
-      var clone=document.documentElement.cloneNode(true);
-      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
-      for(var i=0;i<rm.length;i++){rm[i].remove();}
-      inlineAll(document.documentElement,clone);
-      stripExternal(clone);
-      var html=new XMLSerializer().serializeToString(clone);
-      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
-        +'<foreignObject width="100%" height="100%">'
-        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
-        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
-        +html+'</div></div></foreignObject></svg>';
-      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-      var img=new Image();
-      img.onload=function(){
-        var c=document.createElement('canvas');c.width=w;c.height=h;
-        c.getContext('2d').drawImage(img,0,0);
-        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
-      };
-      img.onerror=function(){
-        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
-      };
-      img.src=svgUrl;
-    }catch(err){
-      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
-    }
-  });
-})();
-</script></body>
+</body>
 </html>
