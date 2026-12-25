@@ -247,6 +247,12 @@
     var th = tooltip.offsetHeight;
     if (x + tw > window.innerWidth - 20) { x = evt.clientX - tw - 14; }
     if (y + th > window.innerHeight - 20) { y = evt.clientY - th - 10; }
+    // On a phone neither side has room: above the finger, or below it near the top edge
+    if (x < 10) {
+      x = Math.max(10, Math.min(evt.clientX - tw / 2, window.innerWidth - tw - 20));
+      y = evt.clientY - th - 14;
+      if (y < 10) { y = evt.clientY + 14; }
+    }
     if (y < 10) { y = 10; }
     tooltip.style.left = x + "px";
     tooltip.style.top = y + "px";
